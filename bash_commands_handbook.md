@@ -668,6 +668,51 @@ curl -X POST -H "Content-Type: application/json" -d '{"key":"value"}' https://ap
 
 ---
 
+### wget
+
+**Syntax:** `wget [options] URL`
+
+**Description:** Network downloader that retrieves files from the web via HTTP, HTTPS, and FTP. More feature-rich than curl for downloading, especially for recursive downloads.
+
+**Common Options:**
+- `-O <file>` - Save with specific filename
+- `-c` - Continue partially downloaded file
+- `-b` - Run in background
+- `-q` - Quiet mode
+- `-r` - Recursive download
+- `-np` - No parent (don't ascend to parent directory)
+- `-l <depth>` - Maximum recursion depth
+- `--limit-rate=<rate>` - Limit download speed
+
+**Examples:**
+```bash
+# Download a file
+wget https://example.com/file.zip
+
+# Download with custom filename
+wget -O myfile.zip https://example.com/file.zip
+
+# Continue interrupted download
+wget -c https://example.com/largefile.iso
+
+# Download in background
+wget -b https://example.com/file.zip
+
+# Download multiple files from a list
+wget -i urls.txt
+
+# Recursive download of a website
+wget -r -np -k https://example.com/docs/
+
+# Limit download speed
+wget --limit-rate=500k https://example.com/file.zip
+
+# Download with authentication
+wget --user=username --password=password https://example.com/file.zip
+```
+
+---
+
 ### zip
 
 **Syntax:** `zip [options] archive.zip file(s)`
@@ -1202,6 +1247,547 @@ df -h --total
 # Exclude specific filesystem types
 df -h -x tmpfs -x devtmpfs
 ```
+
+---
+
+### ps
+
+**Syntax:** `ps [options]`
+
+**Description:** Process Status - displays information about currently running processes. Shows snapshots of active processes with details like PID, CPU usage, memory usage, and command.
+
+**Common Options:**
+- `aux` - Show all processes for all users with detailed information
+- `aux --sort=-%mem` - Sort by memory usage (descending)
+- `aux --sort=-%cpu` - Sort by CPU usage (descending)
+- `-e` or `-A` - Show all processes
+- `-f` - Full format listing
+- `-u <user>` - Show processes for a specific user
+- `-p <PID>` - Show specific process by PID
+- `--forest` - Show process tree (parent-child relationships)
+
+**Common Column Headers:**
+- `PID` - Process ID
+- `USER` - Process owner
+- `%CPU` - CPU usage percentage
+- `%MEM` - Memory usage percentage
+- `VSZ` - Virtual memory size (KB)
+- `RSS` - Resident set size (physical memory in KB)
+- `STAT` - Process state (R=running, S=sleeping, Z=zombie)
+- `TIME` - CPU time used
+- `COMMAND` - Command that started the process
+
+**Examples:**
+```bash
+# Show all processes with detailed info
+ps aux
+
+# Show processes in a tree structure
+ps aux --forest
+
+# Show processes for current user
+ps -u $USER
+
+# Show specific process
+ps -p 1234
+
+# Sort by memory usage
+ps aux --sort=-%mem | head -10
+
+# Sort by CPU usage
+ps aux --sort=-%cpu | head -10
+
+# Find specific processes
+ps aux | grep python
+```
+
+---
+
+### htop
+
+**Syntax:** `htop [options]`
+
+**Description:** An interactive, real-time process viewer and system monitor. More user-friendly and feature-rich than `top`, with color-coded display and mouse support.
+
+**Common Options:**
+- `-u <user>` - Show processes for a specific user
+- `-d <delay>` - Set update delay in tenths of seconds
+- `-C` - Use monochrome color scheme
+- `-t` - Show process tree view by default
+
+**Interactive Keys:**
+- `F1` or `h` - Help
+- `F2` or `S` - Setup/Settings
+- `F3` or `/` - Search for process
+- `F4` or `\` - Filter processes
+- `F5` or `t` - Tree view
+- `F6` or `>` - Sort by column
+- `F9` or `k` - Kill process
+- `F10` or `q` - Quit
+- `Space` - Tag process
+- `u` - Show processes for specific user
+- `P` - Sort by CPU usage
+- `M` - Sort by memory usage
+- `T` - Sort by time
+- `+` / `-` - Expand/collapse tree
+- `Arrow keys` - Navigate processes
+
+**Display Information:**
+- CPU usage per core
+- Memory and swap usage
+- Load average
+- Uptime
+- Tasks count
+- Process list with PID, user, CPU%, MEM%, command
+
+**Examples:**
+```bash
+# Launch htop
+htop
+
+# Show processes for specific user
+htop -u username
+
+# Start in tree view
+htop -t
+
+# Set update delay to 5 seconds
+htop -d 50
+```
+
+**Note:** You may need to install htop first:
+```bash
+# On Debian/Ubuntu
+sudo apt install htop
+
+# On macOS with Homebrew
+brew install htop
+```
+
+---
+
+### kill
+
+**Syntax:** `kill [options] <PID>`
+
+**Description:** Sends a signal to a process, typically to terminate it. By default, sends the TERM (terminate) signal. Requires the Process ID (PID) of the target process.
+
+**Common Signals:**
+- `SIGTERM (15)` - Graceful termination (default)
+- `SIGKILL (9)` - Force kill (cannot be caught or ignored)
+- `SIGHUP (1)` - Hang up (reload configuration)
+- `SIGINT (2)` - Interrupt (like Ctrl+C)
+- `SIGSTOP (19)` - Pause process
+- `SIGCONT (18)` - Resume paused process
+
+**Common Options:**
+- `-l` - List all available signals
+- `-9` - Send SIGKILL (force kill)
+- `-15` - Send SIGTERM (graceful termination, default)
+- `-s <signal>` - Specify signal by name
+
+**Examples:**
+```bash
+# Gracefully terminate a process
+kill 1234
+
+# Force kill a process
+kill -9 1234
+
+# Send specific signal
+kill -SIGTERM 1234
+
+# Send hang up signal (reload config)
+kill -1 1234
+
+# List all signals
+kill -l
+
+# Kill multiple processes
+kill 1234 5678 9012
+```
+
+**Workflow:** First find the PID using `ps aux | grep process_name` or `pidof process_name`, then use kill.
+
+---
+
+### pkill
+
+**Syntax:** `pkill [options] pattern`
+
+**Description:** Kills processes by name or other attributes instead of PID. More convenient than `kill` when you don't know the PID or want to kill multiple processes matching a pattern.
+
+**Common Options:**
+- `-9` - Send SIGKILL (force kill)
+- `-15` - Send SIGTERM (default)
+- `-f` - Match against full command line
+- `-u <user>` - Kill processes owned by specific user
+- `-x` - Only match exact process names
+- `-i` - Interactive mode (prompt before killing)
+- `-e` - Echo what was killed
+- `-o` - Kill oldest matching process
+- `-n` - Kill newest matching process
+
+**Examples:**
+```bash
+# Kill process by name
+pkill firefox
+
+# Force kill by name
+pkill -9 chrome
+
+# Kill all processes for a user
+pkill -u username
+
+# Kill by full command line match
+pkill -f "python script.py"
+
+# Kill exact match only
+pkill -x nginx
+
+# Kill with confirmation
+pkill -e firefox
+
+# Kill oldest process matching pattern
+pkill -o python
+
+# Kill all processes matching pattern for specific user
+pkill -u www-data nginx
+```
+
+**Related Command:**
+- `pgrep` - Same syntax as pkill but shows PIDs instead of killing
+
+**Example workflow:**
+```bash
+# First check which processes will be affected
+pgrep -a firefox
+
+# Then kill them
+pkill firefox
+```
+
+---
+
+### kill
+
+**Syntax:** `kill [options] <PID>`
+
+**Description:** Sends a signal to a process, typically to terminate it. By default, sends the TERM (terminate) signal. Requires the Process ID (PID) of the target process.
+
+**Common Signals:**
+- `SIGTERM (15)` - Graceful termination (default)
+- `SIGKILL (9)` - Force kill (cannot be caught or ignored)
+- `SIGHUP (1)` - Hang up (reload configuration)
+- `SIGINT (2)` - Interrupt (like Ctrl+C)
+- `SIGSTOP (19)` - Pause process
+- `SIGCONT (18)` - Resume paused process
+
+**Common Options:**
+- `-l` - List all available signals
+- `-9` - Send SIGKILL (force kill)
+- `-15` - Send SIGTERM (graceful termination, default)
+- `-s <signal>` - Specify signal by name
+
+**Examples:**
+```bash
+# Gracefully terminate a process
+kill 1234
+
+# Force kill a process
+kill -9 1234
+
+# Send specific signal
+kill -SIGTERM 1234
+
+# Send hang up signal (reload config)
+kill -1 1234
+
+# List all signals
+kill -l
+
+# Kill multiple processes
+kill 1234 5678 9012
+```
+
+**Workflow:** First find the PID using `ps aux | grep process_name` or `pidof process_name`, then use kill.
+
+---
+
+### pkill
+
+**Syntax:** `pkill [options] pattern`
+
+**Description:** Kills processes by name or other attributes instead of PID. More convenient than `kill` when you don't know the PID or want to kill multiple processes matching a pattern.
+
+**Common Options:**
+- `-9` - Send SIGKILL (force kill)
+- `-15` - Send SIGTERM (default)
+- `-f` - Match against full command line
+- `-u <user>` - Kill processes owned by specific user
+- `-x` - Only match exact process names
+- `-i` - Interactive mode (prompt before killing)
+- `-e` - Echo what was killed
+- `-o` - Kill oldest matching process
+- `-n` - Kill newest matching process
+
+**Examples:**
+```bash
+# Kill process by name
+pkill firefox
+
+# Force kill by name
+pkill -9 chrome
+
+# Kill all processes for a user
+pkill -u username
+
+# Kill by full command line match
+pkill -f "python script.py"
+
+# Kill exact match only
+pkill -x nginx
+
+# Kill with confirmation
+pkill -e firefox
+
+# Kill oldest process matching pattern
+pkill -o python
+
+# Kill all processes matching pattern for specific user
+pkill -u www-data nginx
+```
+
+**Related Command:**
+- `pgrep` - Same syntax as pkill but shows PIDs instead of killing
+
+**Example workflow:**
+```bash
+# First check which processes will be affected
+pgrep -a firefox
+
+# Then kill them
+pkill firefox
+```
+
+---
+
+### history
+
+**Syntax:** `history [options] [n]`
+
+**Description:** Displays the command history list with line numbers, showing previously executed commands in the current shell session. Allows you to recall and re-execute past commands.
+
+**Common Options:**
+- `n` - Display the last n commands
+- `-c` - Clear the history list
+- `-d <offset>` - Delete history entry at position offset
+- `-a` - Append new history lines to history file
+- `-w` - Write current history to history file
+- `-r` - Read history file and append to history list
+
+**Command Recall:**
+- `!n` - Execute command number n from history
+- `!!` - Execute the last command
+- `!-n` - Execute the nth command from the end
+- `!string` - Execute most recent command starting with "string"
+- `!?string` - Execute most recent command containing "string"
+- `Ctrl + R` - Reverse search through history (interactive)
+
+**Examples:**
+```bash
+# Display all history
+history
+
+# Display last 20 commands
+history 20
+
+# Clear all history
+history -c
+
+# Delete specific entry (e.g., entry 42)
+history -d 42
+
+# Execute command 150 from history
+!150
+
+# Execute last command
+!!
+
+# Re-run last command with sudo
+sudo !!
+
+# Execute most recent 'git' command
+!git
+
+# Search and execute command containing 'docker'
+!?docker
+```
+
+**Useful Combinations:**
+```bash
+# Search history for a pattern
+history | grep "ssh"
+
+# Save command to a file
+history | tail -50 > my_commands.txt
+```
+
+**History File:** Commands are stored in `~/.bash_history` (for bash) or `~/.zsh_history` (for zsh).
+
+---
+
+### reboot
+
+**Syntax:** `reboot [options]`
+
+**Description:** Restarts the system. Requires superuser (root) privileges, so typically used with `sudo`.
+
+**Common Options:**
+- `-f` - Force reboot without shutdown procedure
+- `--halt` - Halt the system instead of rebooting
+- `--poweroff` - Power off instead of rebooting
+
+**Examples:**
+```bash
+# Reboot the system
+sudo reboot
+
+# Force immediate reboot
+sudo reboot -f
+
+# Reboot with systemctl (alternative method)
+sudo systemctl reboot
+```
+
+**Note:** Always save your work before rebooting!
+
+---
+
+### shutdown
+
+**Syntax:** `shutdown [options] [time] [message]`
+
+**Description:** Safely powers off or reboots the system at a specified time. Allows scheduled shutdowns and sends warning messages to logged-in users. Requires superuser privileges.
+
+**Common Options:**
+- `-h` - Halt/power off the system (can be omitted, it's default)
+- `-r` - Reboot the system
+- `-c` - Cancel a scheduled shutdown
+- `now` - Shutdown immediately
+- `+m` - Shutdown in m minutes
+- `hh:mm` - Shutdown at specific time
+
+**Examples:**
+```bash
+# Shutdown immediately
+sudo shutdown now
+
+# Shutdown in 10 minutes
+sudo shutdown +10
+
+# Shutdown at specific time (24-hour format)
+sudo shutdown 23:30
+
+# Reboot immediately
+sudo shutdown -r now
+
+# Reboot in 5 minutes with a message
+sudo shutdown -r +5 "System will reboot for updates"
+
+# Cancel scheduled shutdown
+sudo shutdown -c
+
+# Shutdown in 1 minute (default if no time given)
+sudo shutdown
+
+# Power off with systemctl (alternative)
+sudo systemctl poweroff
+```
+
+**Time Formats:**
+- `now` - Immediate
+- `+m` - In m minutes (e.g., `+10`)
+- `hh:mm` - At specific time (e.g., `14:30`)
+
+**Broadcast Message:** Any text after the time argument is sent as a message to all logged-in users warning them about the shutdown.
+
+---
+
+### alias
+
+**Syntax:** `alias [name[=value]]`
+
+**Description:** Creates shortcuts for commands. Aliases persist only for the current shell session unless added to shell configuration files (~/.bashrc, ~/.zshrc).
+
+**Examples:**
+```bash
+# Create simple alias
+alias ll='ls -lah'
+
+# Create alias for common git command
+alias gs='git status'
+
+# Create alias with multiple commands
+alias update='sudo apt update && sudo apt upgrade'
+
+# Create alias for navigating to a directory
+alias proj='cd ~/projects'
+
+# List all current aliases
+alias
+
+# Remove an alias
+unalias ll
+
+# Create alias that accepts arguments (use function instead)
+gco() { git checkout "$@"; }
+```
+
+**Permanent Aliases:** Add to ~/.bashrc or ~/.zshrc:
+```bash
+# Edit bash config
+nano ~/.bashrc
+
+# Add aliases
+alias gs='git status'
+alias gc='git commit'
+alias gp='git push'
+
+# Reload config
+source ~/.bashrc
+```
+
+---
+
+### source
+
+**Syntax:** `source filename` or `. filename`
+
+**Description:** Executes commands from a file in the current shell environment. Unlike running a script normally, changes affect the current shell (useful for loading environment variables or aliases).
+
+**Examples:**
+```bash
+# Reload bash configuration
+source ~/.bashrc
+
+# Alternative syntax (dot command)
+. ~/.bashrc
+
+# Load environment variables from file
+source .env
+
+# Activate Python virtual environment
+source venv/bin/activate
+
+# Load custom aliases
+source ~/my_aliases.sh
+```
+
+**Use Cases:**
+- Applying configuration changes without restarting terminal
+- Loading environment variables
+- Activating virtual environments
 
 ---
 
