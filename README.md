@@ -61,15 +61,11 @@ Learn to work faster and smarter with:
 - **Developers** wanting to improve terminal efficiency
 - **Anyone** who uses the terminal regularly
 
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
 ---
 
 <div align="center">
 
-**If you find this helpful, please give it a ⭐!**
+**If you find this helpful, give it a ⭐!**
 
 Made with ❤️ by Salhi Aymane
 
