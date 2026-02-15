@@ -1,12 +1,12 @@
 # Bash Productivity Tips & Shortcuts
 
+<div align="center">
+    ~ Salhi Aymane - Feb 2026 ~
+</div>
+
 ## Introduction
 
 This guide complements the [Bash Commands Handbook](bash_commands_handbook.md) by focusing on **workflow efficiency** and **productivity techniques** for daily bash usage. While the handbook teaches you *what commands exist*, this guide teaches you *how to use bash faster and smarter*.
-
-<div align="center">
-    <em>-- Salhi Aymane - 2026 --</em>
-</div>
 
 ---
 
