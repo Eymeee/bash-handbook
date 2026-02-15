@@ -1,183 +1,246 @@
-## Bash CLI Tips & Shortcuts
+# Bash Productivity Tips & Shortcuts
 
-### Keyboard Shortcuts for Navigation
+## Introduction
 
-**Cursor Movement:**
-- `Ctrl + A` - Move cursor to beginning of line
-- `Ctrl + E` - Move cursor to end of line
-- `Ctrl + B` - Move cursor back one character (same as left arrow)
-- `Ctrl + F` - Move cursor forward one character (same as right arrow)
-- `Alt + B` - Move cursor back one word
-- `Alt + F` - Move cursor forward one word
-- `Ctrl + XX` - Toggle between current cursor position and beginning of line
+This guide complements the [Bash Commands Handbook](bash_commands_handbook.md) by focusing on **workflow efficiency** and **productivity techniques** for daily bash usage. While the handbook teaches you *what commands exist*, this guide teaches you *how to use bash faster and smarter*.
 
-**Editing:**
+<div align="center">
+    <em>-- Salhi Aymane - 2026 --</em>
+</div>
+
+---
+
+## Essential Keyboard Shortcuts
+
+### Cursor Movement
+
+**Basic Navigation:**
+- `Ctrl + A` - Jump to beginning of line
+- `Ctrl + E` - Jump to end of line
+- `Alt + B` - Move back one word
+- `Alt + F` - Move forward one word
+- `Ctrl + XX` - Toggle between current position and beginning of line
+
+---
+
+### Line Editing 
+
+**Cutting and Pasting:**
 - `Ctrl + U` - Cut from cursor to beginning of line
 - `Ctrl + K` - Cut from cursor to end of line
 - `Ctrl + W` - Cut the word before cursor
 - `Alt + D` - Cut the word after cursor
 - `Ctrl + Y` - Paste (yank) what was cut
+- `Ctrl + _` - Undo last edit
+
+**Character/Word Manipulation:**
 - `Ctrl + T` - Swap the last two characters before cursor
 - `Alt + T` - Swap the last two words before cursor
-- `Ctrl + _` - Undo last edit (yes, underscore)
+- `Alt + U` - Uppercase word from cursor to end
+- `Alt + L` - Lowercase word from cursor to end
+- `Alt + C` - Capitalize character at cursor and move to end of word
 
 **Deletion:**
 - `Ctrl + D` - Delete character under cursor (or exit if line is empty)
-- `Ctrl + H` - Delete character before cursor (same as backspace)
-- `Alt + Backspace` - Delete word before cursor (respects word boundaries better than Ctrl+W)
+- `Ctrl + H` - Delete character before cursor (backspace)
+- `Alt + Backspace` - Delete word before cursor
 
-**Process Control:**
-- `Ctrl + C` - Kill current process/command
-- `Ctrl + Z` - Suspend current process (can resume with `fg` or `bg`)
-- `Ctrl + D` - Exit current shell (logout) or signal EOF
+**Real-world example:**
+```bash
+# You typed this long command:
+sudo apt install package-name-with-typo additional-package
 
-**Screen Control:**
+# Instead of using arrow keys to navigate, you can:
+# 1. Ctrl + A to jump to start
+# 2. Navigate to the typo
+# 3. Fix it quickly
+# 4. Ctrl + E to jump back to end
+```
+
+---
+
+### Process Control
+
+- `Ctrl + C` - Kill/interrupt current process
+- `Ctrl + Z` - Suspend current process (resume with `fg` or `bg`)
+- `Ctrl + D` - Exit current shell or signal EOF
 - `Ctrl + L` - Clear screen (same as `clear` command)
 - `Ctrl + S` - Freeze terminal output (stop scrolling)
 - `Ctrl + Q` - Resume terminal output (after Ctrl+S)
 
+**Common use case:**
+```bash
+# You accidentally started a long-running process
+./very-long-script.sh
+
+# Press Ctrl + Z to suspend it
+# [1]+  Stopped    ./very-long-script.sh
+
+# Now you can:
+bg          # Continue in background
+fg          # Bring back to foreground
+kill %1     # Kill the job
+```
+
 ---
 
-### Command History Shortcuts
+## Command History
 
-**Navigation:**
-- `Up Arrow` / `Down Arrow` - Navigate through command history
-- `Ctrl + P` - Previous command (same as up arrow)
-- `Ctrl + N` - Next command (same as down arrow)
-- `Ctrl + R` - Reverse search through history (interactive)
-  - Type to search, press `Ctrl + R` again for next match
-  - Press `Enter` to execute, `Ctrl + G` to cancel
+### History Navigation
+
+**Basic Movement:**
+- `↑` / `↓` - Navigate through command history
+- `Ctrl + R` - **Reverse search**
 - `Ctrl + G` - Escape from reverse search
-- `Ctrl + O` - Execute current command and bring up next command from history
+- `Ctrl + O` - Execute command and bring up next one from history
 
-**History Expansion:**
-- `!!` - Repeat last command
-- `!$` - Last argument of previous command
-- `!^` - First argument of previous command
+### Reverse Search (Ctrl + R)
+
+This is one of the most powerful bash features. Press `Ctrl + R` and start typing to search through your history:
+
+```bash
+# Press Ctrl + R, then type "docker"
+(reverse-i-search)`docker': docker-compose up -d
+
+# Press Ctrl + R again to see previous docker commands
+# Press Enter to execute
+# Press Ctrl + G to cancel
+```
+
+---
+
+### History Expansion
+
+**Quick Recall:**
+- `!!` - Repeat last command (`sudo !!` is a common use case)
 - `!*` - All arguments of previous command
 - `!n` - Execute command number n from history
-- `!-n` - Execute command n lines back
 - `!string` - Execute most recent command starting with "string"
-- `^old^new` - Replace "old" with "new" in last command and execute
+
+**Practical examples:**
+```bash
+# Forgot sudo?
+apt install package
+sudo !!    # Runs: sudo apt install package
+```
+
+---
+
+## Tab Completion
+
+### Basic Completion
+
+- `Tab` - Auto-complete commands, files, directories
+- `Tab Tab` - Show all possible completions
 
 **Examples:**
 ```bash
-# Run last command with sudo
-sudo !!
+# Type just enough letters, then Tab
+cd Doc<Tab>           # Expands to: cd Documents/
+sudo apt ins<Tab>     # Expands to: sudo apt install
 
-# Create directory and immediately cd into it
-mkdir my_project
-cd !$
-
-# Fix typo in previous command
-cat /etc/paswd
-^paswd^passwd
-# Executes: cat /etc/passwd
+# If multiple options, Tab twice to see them all
+cd Do<Tab><Tab>
+Documents/ Downloads/
 ```
 
 ---
 
-### Tab Completion Tricks
+### Advanced Completion Tricks
 
-**Basic:**
-- `Tab` - Auto-complete commands, filenames, directories
-- `Tab Tab` - Show all possible completions if multiple options exist
-
-**Advanced:**
-- `cd ~/<Tab>` - Shows subdirectories in home folder
-- `cd ../<Tab>` - Shows directories in parent folder
-- `command --<Tab>` - Shows available options/flags for command
-- `git <Tab>` - Shows git subcommands
-- `ssh user@<Tab>` - Shows known hosts from ~/.ssh/known_hosts
-
-**File/Directory Navigation:**
-- `cd /v<Tab>ar/<Tab>l<Tab>` - Expands to `cd /var/log/`
-- `ls Doc<Tab>` - Expands to `ls Documents/`
-
----
-
-### Command Line Editing Modes
-
-Bash supports two editing modes (default is Emacs):
-
-**Check current mode:**
+**Command-specific completion:**
 ```bash
-echo $EDITOR
-set -o | grep -E "(emacs|vi)"
+git <Tab>              # Shows git subcommands
+git check<Tab>         # Completes to: git checkout
+git checkout ma<Tab>   # Shows branches starting with 'ma'
+
+ssh user@<Tab>         # Shows known hosts
+sudo <Tab>             # Shows available commands
+
+ls --<Tab>             # Shows all available flags for ls
 ```
 
-**Switch modes:**
+**Path completion with wildcards:**
 ```bash
-# Switch to vi mode
-set -o vi
-
-# Switch back to emacs mode (default)
-set -o emacs
+cd /u<Tab>/lo<Tab>/b<Tab>    # Expands: /usr/local/bin/
+cat /var/log/syslog<Tab>      # Completes log file paths
 ```
 
-**Vi mode basics** (after `set -o vi`):
-- `Esc` - Enter command mode
-- `i` - Enter insert mode
-- `k` - Previous command
-- `j` - Next command
-- `/` - Search history
-- `0` - Beginning of line
-- `$` - End of line
-- `dw` - Delete word
-- `dd` - Delete line
+**Pro tip:** Install `bash-completion` package for even better completions:
+```bash
+sudo apt install bash-completion
+```
 
 ---
 
-### Wildcards & Pattern Matching
+## Wildcards & Pattern Matching
 
-**Basic Wildcards:**
-- `*` - Matches any characters
-- `?` - Matches single character
+### Basic Wildcards
+
+- `*` - Matches any number of any characters
+- `?` - Matches exactly one character
 - `[abc]` - Matches any character in brackets
 - `[!abc]` - Matches any character NOT in brackets
 - `[a-z]` - Matches any character in range
 
 **Examples:**
 ```bash
-# List all .txt files
+# All text files
 ls *.txt
 
-# List files starting with 'test'
+# All files starting with 'test'
 ls test*
 
-# List files with single character difference
-ls file?.txt  # matches file1.txt, fileA.txt, etc.
+# Files with single character difference
+ls file?.txt         # Matches: file1.txt, fileA.txt, etc.
 
-# Remove all .tmp and .log files
-rm *.{tmp,log}
-
-# Copy all .jpg and .png files
-cp *.{jpg,png} /destination/
-
-# List files starting with uppercase letter
+# Files starting with uppercase letter
 ls [A-Z]*
-```
 
-**Brace Expansion:**
-```bash
-# Create multiple directories at once
-mkdir -p project/{src,bin,docs,tests}
+# All Python files in subdirectories
+ls */*.py
 
-# Create numbered files
-touch file{1..10}.txt  # Creates file1.txt through file10.txt
-
-# Backup with timestamp variations
-cp config.json{,.backup}  # Copies config.json to config.json.backup
-
-# Create year-month directories
-mkdir 202{3,4}/{01..12}
+# Remove all temporary and log files
+rm *.{tmp,log}
 ```
 
 ---
 
-### Pipes & Redirection
+### Brace Expansion
 
-**Standard Redirection:**
+Create multiple items with patterns:
+
+```bash
+# Create multiple directories
+mkdir -p project/{src,bin,docs,tests}
+# Creates: project/src, project/bin, project/docs, project/tests
+
+# Create numbered files
+touch file{1..10}.txt
+# Creates: file1.txt, file2.txt, ... file10.txt
+
+# Create date-based directories
+mkdir 2026-{01..12}
+# Creates: 2026-01, 2026-02, ... 2026-12
+
+# Quick backup
+cp config.json{,.backup}
+# Copies config.json to config.json.backup
+
+# Multiple extensions
+ls *.{jpg,jpeg,png,gif}
+
+# Nested expansion
+mkdir -p {2025,2026}/{01..12}/{reports,data}
+```
+
+---
+
+## Pipes & Redirection
+
+### Standard Redirection
+
+**Output Redirection:**
 - `>` - Redirect output to file (overwrite)
 - `>>` - Redirect output to file (append)
 - `<` - Read input from file
@@ -187,204 +250,230 @@ mkdir 202{3,4}/{01..12}
 
 **Examples:**
 ```bash
-# Save command output to file
+# Save command output
 ls -la > file_list.txt
 
-# Append to file
-echo "New line" >> log.txt
+# Append to existing file
+echo "New entry" >> log.txt
 
-# Discard errors
+# Discard error messages
 command 2> /dev/null
 
 # Save both output and errors
-command &> output.txt
+./script.sh &> output.txt
 
-# Save output to file and errors separately
+# Separate output and errors
 command > output.txt 2> errors.txt
 
-# Redirect errors to output stream
-command 2>&1 | less
+# Combine streams for piping
+command 2>&1 | grep "error"
 ```
 
-**Pipe Tricks:**
+---
+
+### Piping
+
+Chain commands together:
+
 ```bash
-# Chain multiple commands
-cat file.txt | grep "error" | sort | uniq | wc -l
+# Find large files
+du -sh * | sort -hr | head -10
 
-# Pipe to multiple commands with tee
-ls -la | tee list.txt | grep "^d"
+# Count unique IPs in log
+cat access.log | cut -d' ' -f1 | sort | uniq -c | sort -rn
 
-# Show output AND save to file
+# Real-time log monitoring with filtering
+tail -f /var/log/syslog | grep "error"
+
+# Process list filtering
+ps aux | grep python | grep -v grep
+
+# Save output to file AND see it on screen
 command | tee output.txt
 
-# Append to file while viewing
+# Append while viewing
 command | tee -a log.txt
 ```
 
 ---
 
-### Command Substitution
+## Command Substitution
 
-**Capture command output:**
-- `$(command)` - Modern syntax (preferred)
-- `` `command` `` - Legacy syntax (backticks)
+Capture command output to use in another command:
+
+**Modern syntax:**
+```bash
+$(command)
+```
 
 **Examples:**
 ```bash
-# Store command output in variable
+# Store command result in variable
 current_date=$(date +%Y-%m-%d)
 echo "Today is $current_date"
 
 # Use in another command
-echo "There are $(ls | wc -l) files in this directory"
+echo "There are $(ls | wc -l) files here"
+
+# Backup with timestamp
+cp important.txt important_$(date +%Y%m%d_%H%M%S).txt
+
+# Find and navigate
+cd $(find ~ -name "project" -type d | head -1)
 
 # Nested substitution
-echo "My home has $(ls $(echo $HOME) | wc -l) items"
+echo "User $(whoami) is in $(pwd) at $(date)"
 
-# Create backup with timestamp
-cp config.json config.$(date +%Y%m%d).json
-
-# Find and act on result
-cd $(find ~ -name "my_project" -type d)
+# Dynamic file operations
+for file in $(find . -name "*.log"); do
+    echo "Processing $file"
+done
 ```
 
 ---
 
-### Background & Job Control
+## Directory Navigation
 
-**Job Control:**
-- `command &` - Run command in background
-- `Ctrl + Z` - Suspend current foreground process
-- `jobs` - List background jobs
-- `fg` - Bring most recent background job to foreground
-- `fg %n` - Bring job number n to foreground
-- `bg` - Resume suspended job in background
-- `bg %n` - Resume job number n in background
-- `kill %n` - Kill job number n
-- `disown` - Remove job from job table (keeps running after logout)
+### Quick Navigation
 
-**Examples:**
+**Essential shortcuts:**
 ```bash
-# Run long process in background
-./long_script.sh &
+cd          # Go to home directory
+cd ~        # Go to home directory
+cd -        # Go to previous directory
+cd ..       # Go up one level
+cd ../..    # Go up two levels
+cd ~user    # Go to user's home directory
+```
 
-# Suspend current process
-# (Press Ctrl+Z)
-
-# List jobs
-jobs
-# Output:
-# [1]- Running  ./script1.sh &
-# [2]+ Stopped  ./script2.sh
-
-# Resume in background
-bg %2
-
-# Bring to foreground
-fg %1
-
-# Run command immune to hangup
-nohup ./long_script.sh &
-
-# Or use screen/tmux for persistent sessions
+**Toggle between directories:**
+```bash
+cd /var/log
+cd /etc
+cd -        # Back to /var/log
+cd -        # Back to /etc
 ```
 
 ---
 
-### Quick Directory Navigation
+### Directory Stack (pushd/popd)
 
-**Directory Stack:**
-- `pushd <dir>` - Change to directory and add to stack
-- `popd` - Return to previous directory from stack
-- `dirs` - Show directory stack
+Save directory locations and navigate between them:
 
-**Examples:**
 ```bash
-# Save current location and go to another
+# Save current location and go somewhere
 pushd /var/log
+# Now in /var/log, but / is saved
 
-# Do some work...
-
-# Return to previous location
-popd
-
-# Navigate between two directories
+# Go somewhere else
 pushd /etc
-pushd /var/log
-# Now use 'popd' to toggle between them
+# Now in /etc, stack has / and /var/log
+
+# View stack
+dirs
+/etc /var/log /
+
+# Return to previous directory
+popd
+# Back to /var/log
+
+popd
+# Back to /
+
+# Rotate through stack
+pushd    # (no arguments rotates stack)
 ```
 
-**Special Directory Shortcuts:**
-- `cd -` - Go to previous directory
-- `cd ~` or `cd` - Go to home directory
-- `cd ~username` - Go to another user's home
-- `cd ..` - Go up one level
-- `cd ../..` - Go up two levels
-- `cd` - No argument goes to home
+**Real-world use case:**
+```bash
+# Working on a project
+cd ~/projects/my-app
+pushd ~/projects/other-app    # Check something
+# Do some work...
+popd                          # Back to my-app
+
+pushd /var/log                # Check logs
+tail -f syslog
+popd                          # Back to my-app
+```
 
 ---
 
-### Useful Environment Variables
+## Environment Variables
 
-**Common Variables:**
+### Common Variables
+
+**Essential system variables:**
 ```bash
-$HOME       # Home directory
-$USER       # Current username
+$HOME       # Your home directory
+$USER       # Your username
 $PWD        # Current working directory
 $OLDPWD     # Previous working directory
-$PATH       # Executable search path
-$SHELL      # Current shell
-$EDITOR     # Default editor
-$TERM       # Terminal type
+$PATH       # Where the system looks for commands
+$SHELL      # Your current shell
+$EDITOR     # Default text editor
 $?          # Exit status of last command (0 = success)
 $$          # Process ID of current shell
 $!          # Process ID of last background command
 ```
 
-**Examples:**
+**Using exit status:**
 ```bash
-# Check last command success
-ls /nonexistent
-echo $?  # Shows non-zero value (error)
+# Check if last command succeeded
+ls /nonexistent 2>/dev/null
+echo $?
+# Output: 2 (error)
 
-# Use in scripts
+ls /home
+echo $?
+# Output: 0 (success)
+
+# Use in conditionals
 if [ $? -eq 0 ]; then
     echo "Success!"
+else
+    echo "Failed!"
 fi
 
-# Quick navigation
-cd $OLDPWD  # Same as: cd -
-
-# View your PATH
-echo $PATH | tr ':' '\n'
+# Or more elegantly
+if command; then
+    echo "Success!"
+fi
 ```
 
 ---
 
-### Useful One-Liners
+## Useful One-Liners
 
-**System Information:**
+### System Information
+
 ```bash
-# Check disk usage sorted by size
+# Disk usage, sorted by size
 du -sh * | sort -hr
 
-# Find largest files in directory
-find . -type f -exec du -h {} + | sort -hr | head -10
+# Find largest files
+find . -type f -exec du -h {} + | sort -hr | head -20
 
-# Check who's hogging memory
+# Memory usage by process
 ps aux --sort=-%mem | head -10
 
-# Check who's hogging CPU
+# CPU usage by process
 ps aux --sort=-%cpu | head -10
 
-# Monitor log file in real-time
+# Show directory sizes
+du -h --max-depth=1 | sort -hr
+
+# Monitor log files in real-time
 tail -f /var/log/syslog
 
-# Watch command output every 2 seconds
+# Watch command every 2 seconds
 watch -n 2 df -h
 ```
 
-**File Operations:**
+---
+
+### File Operations
+
 ```bash
 # Find and replace in multiple files
 find . -name "*.txt" -exec sed -i 's/old/new/g' {} +
@@ -392,128 +481,77 @@ find . -name "*.txt" -exec sed -i 's/old/new/g' {} +
 # Count files by extension
 find . -type f | sed 's/.*\.//' | sort | uniq -c | sort -nr
 
-# Find duplicate files
+# Find duplicate files by content
 find . -type f -exec md5sum {} + | sort | uniq -w32 -dD
 
 # Make directory and cd into it
-mkdir -p ~/new/project && cd $_
+mkdir -p ~/projects/new-app && cd $_
 
 # Quick backup of file
-cp file.txt{,.bak}
-```
+cp important.txt{,.bak}
 
-**Network:**
-```bash
-# Check if port is open
-nc -zv hostname 80
+# Rename files to lowercase
+for f in *; do mv "$f" "$(echo $f | tr '[:upper:]' '[:lower:]')"; done
 
-# Download and execute script
-curl -fsSL https://example.com/script.sh | bash
-
-# Quick HTTP server (Python 3)
-python3 -m http.server 8000
-
-# Check public IP
-curl ifconfig.me
-```
-
-**Text Processing:**
-```bash
-# Remove duplicate lines
-sort file.txt | uniq
-
-# Number lines in file
-nl file.txt
-
-# Show line 5-10 of file
-sed -n '5,10p' file.txt
-
-# Replace spaces with underscores in filenames
+# Remove spaces from filenames
 for f in *\ *; do mv "$f" "${f// /_}"; done
 
-# Convert all filenames to lowercase
-for f in *; do mv "$f" "$(echo $f | tr '[:upper:]' '[:lower:]')"; done
+# Batch rename with pattern
+for f in *.jpeg; do mv "$f" "${f%.jpeg}.jpg"; done
 ```
 
 ---
 
-### Efficiency Tips
+### Search & Find
 
-**1. Use `!!` Effectively:**
 ```bash
-# Forgot sudo?
-apt install package
-sudo !!  # Runs: sudo apt install package
-```
+# Find files modified in last 7 days
+find . -type f -mtime -7
 
-**2. Quick File Edits:**
-```bash
-# Open last edited file
-nano $(ls -t | head -1)
-```
+# Find large files (>100MB)
+find . -type f -size +100M
 
-**3. Create Command Aliases:**
-Add to `~/.bashrc`:
-```bash
-alias ll='ls -lah'
-alias ..='cd ..'
-alias ...='cd ../..'
-alias grep='grep --color=auto'
-alias update='sudo apt update && sudo apt upgrade'
-```
+# Find and delete empty files
+find . -type f -empty -delete
 
-**4. Use `fc` to Edit Last Command:**
-```bash
-fc  # Opens last command in $EDITOR
-```
+# Find files by permission
+find . -type f -perm 777
 
-**5. Repeat Commands:**
-```bash
-# Run command 5 times
-for i in {1..5}; do echo "Iteration $i"; done
+# Find world-writable files
+find . -type f -perm -002
 
-# Repeat until it succeeds
-until ping -c1 google.com &>/dev/null; do sleep 1; done
-```
+# Find and count files
+find . -type f | wc -l
 
-**6. Quick Calculations:**
-```bash
-# Calculator
-bc <<< "5.5 * 3"
+# Recursive grep with line numbers
+grep -rn "pattern" /path/to/search
 
-# Quick math
-echo $((5 + 3))
+# Case-insensitive recursive grep
+grep -ri "pattern" .
+
+# Show only filenames with matches
+grep -rl "pattern" .
 ```
 
 ---
 
-### Safety Tips
+## Quick Reference Card
 
-**1. Use `-i` for Destructive Operations:**
-```bash
-rm -i important_file.txt  # Prompts before deletion
-cp -i file.txt existing.txt  # Prompts before overwrite
-mv -i old.txt new.txt  # Prompts before overwrite
+**Most Important Shortcuts:**
 ```
+Ctrl + R    Search history
+Ctrl + A    Beginning of line
+Ctrl + E    End of line
+Ctrl + U    Delete to beginning
+Ctrl + K    Delete to end
+Ctrl + W    Delete word
+Ctrl + L    Clear screen
+Ctrl + C    Kill process
+Ctrl + Z    Suspend process
+Ctrl + D    Exit/EOF
 
-**2. Test Commands First:**
-```bash
-# Dry run with rsync
-rsync -avn source/ dest/
-
-# Test find before deleting
-find . -name "*.tmp"  # Check what will be deleted
-find . -name "*.tmp" -delete  # Then delete
+!!          Last command
+!$          Last argument
+cd -        Previous directory
+Tab         Auto-complete
 ```
-
-**3. Always Double-Check:**
-```bash
-# Bad: rm -rf /tmp /something
-# Space matters! Could delete /tmp then /
-
-# Good: Use quotes and check PWD
-rm -rf "/tmp/something"
-echo "Deleting from: $(pwd)"
-```
-
----

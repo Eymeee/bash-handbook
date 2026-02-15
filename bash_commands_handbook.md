@@ -1791,3 +1791,10 @@ source ~/my_aliases.sh
 
 ---
 
+## Related Resources
+
+Want to work faster in bash? Check out the companion guide:
+
+**📚 [Bash Productivity Tips & Shortcuts](bash_productivity_tips.md)**
+
+---
