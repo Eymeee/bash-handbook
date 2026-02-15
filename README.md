@@ -12,10 +12,6 @@
 
 ---
 
-## 📖 About
-
-This repository contains a complete collection of bash commands, shortcuts, and productivity techniques designed to help developers and system administrators work more efficiently in the terminal. Whether you're a beginner learning the basics or an experienced user looking for advanced tips, this handbook has something for you.
-
 ## 📚 Contents
 
 This handbook is divided into two main sections:
