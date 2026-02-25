@@ -61,8 +61,8 @@ Learn to work faster and smarter with:
 
 <div align="center">
 
-**If you find this helpful, give it a ⭐!**
+**If you find this repo helpful, give it a ⭐! Thanks**
 
-Made with ❤️ by Salhi Aymane
+Made with passion by - SALHI Aymane
 
 </div>
